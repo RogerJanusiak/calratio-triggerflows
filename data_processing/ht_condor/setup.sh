@@ -2,10 +2,9 @@
 set -e
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-CALRATIO_DIR="$(cd "$REPO_DIR/.." && pwd)"
 CONFIG_FILE="$REPO_DIR/config.sh"
 
-echo "=== calratioemulation setup ==="
+echo "=== calratio-triggerflows setup ==="
 echo ""
 
 # Load existing values if config already exists
@@ -59,13 +58,13 @@ fi
 # Write config.sh
 cat > "$CONFIG_FILE" << EOF
 #!/bin/bash
-# User configuration for calratioemulation.
+# User configuration for calratio-triggerflows.
 # Run setup.sh to configure these values.
 # Source this file before submitting Condor jobs:
 #   source config.sh && condor_submit Sim/TriggerSimulation.sub
 
-# Root directory of the calratioemulation repository
-export CALRATIO_DIR="$CALRATIO_DIR"
+# Directory containing the Condor workflows and logs
+export CALRATIO_DIR="$REPO_DIR"
 
 # GitLab OAuth token for cloning the athena repository
 export GITLAB_TOKEN="$GITLAB_TOKEN"
