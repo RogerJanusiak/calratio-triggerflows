@@ -14,13 +14,13 @@
 # will reproduce the EventInfoOverlay exeError 65 beamspot-mismatch bug.
 #
 # Naming scheme (so Rucio datasets are easy to filter by attempt):
-#   outDS = user.<nickname>.crbdt.<VERSION>.<MODE>.<label>.<STAMP>/
-#   e.g.    user.rjanusia.crbdt.01.results.JZ4.20260914_101500/
+#   outDS = user.<nickname>.crbdt.<VERSION>.<label>.<STAMP>/
+#   e.g.    user.rjanusia.crbdt.04.JZ4.20260914_101500/
 # Bump VERSION for a new attempt.
 # ---------------------------------------------------------------------------
 set -eo pipefail
 
-VERSION="${VERSION:-01}"
+VERSION="${VERSION:-04}"
 NICKNAME="${NICKNAME:-$(whoami)}"
 NCORE="${NCORE:-8}"
 PAIRS_PER_JOB="${PAIRS_PER_JOB:-1}"   # HITS files per job, matched 1:1 to RDO_BKG files
@@ -126,8 +126,8 @@ submit_sample() {
     return 1
   fi
 
-  local outDS="user.${NICKNAME}.crbdt.${VERSION}.${MODE}.${label}.${STAMP}/"
-  local outFile="AOD.crbdt.${VERSION}.${MODE}.${label}.pool.root"
+  local outDS="user.${NICKNAME}.crbdt.${VERSION}.${label}.${STAMP}/"
+  local outFile="AOD.crbdt.${VERSION}.${label}.pool.root"
 
   local bkg_spec="BKG:${PAIRS_PER_JOB}:${RDO_BKG_DS#*:}"
   if [ -n "${RDO_MATCH}" ]; then
