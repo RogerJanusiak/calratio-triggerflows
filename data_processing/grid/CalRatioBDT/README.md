@@ -21,23 +21,25 @@ own grid storage quota (see "Storage" below).
 - `submit_common.sh` — shared submission logic (grid proxy, trigger chain
   list, per-sample `prun` call). Sourced by `submit_results.sh`, not run
   directly.
-- `submit_results.sh` — 100,000 events/sample, tag `results`.
+- `submit_results.sh` — 100,000 events/sample.
 
 ## Naming scheme
+
+The dataset and AOD filename omit the submission mode. Local logs still include it.
 
 Every output dataset is:
 
 ```
-user.<nickname>.crbdt.<VERSION>.results.<label>.<STAMP>/
+user.<nickname>.crbdt.<VERSION>.<label>.<STAMP>/
 ```
 
-e.g. `user.rjanusia.crbdt.01.results.JZ4.20260914_101500/`, with the output
-file inside named `AOD.crbdt.<VERSION>.results.<label>.pool.root`.
-`VERSION` defaults to `01` (bump via `VERSION=02 ./submit_results.sh ...` for a
+e.g. `user.rjanusia.crbdt.04.JZ4.20260914_101500/`, with the output
+file inside named `AOD.crbdt.<VERSION>.<label>.pool.root`.
+`VERSION` defaults to `04` (bump via `VERSION=05 ./submit_results.sh ...` for a
 new attempt) — that's the token to filter Rucio datasets by attempt:
 
 ```
-rucio list-dids "user.rjanusia:*.crbdt.01.*"
+rucio list-dids "user.rjanusia:*.crbdt.04.*"
 ```
 
 ## Two things this session could NOT finish
@@ -104,7 +106,7 @@ export RDO_BKG_DS="..."             # see above, required
 cd data_processing/grid/CalRatioBDT
 python3 resolve_datasets.py         # once, produces resolved_datasets.json
 DRY_RUN=1 ./submit_results.sh         # sanity-check the prun commands first
-./submit_results.sh                 # 100,000 events/sample, tag=results
+./submit_results.sh                 # 100,000 events/sample
 ```
 
 The script accepts `KIND_FILTER=signal` / `KIND_FILTER=background` to

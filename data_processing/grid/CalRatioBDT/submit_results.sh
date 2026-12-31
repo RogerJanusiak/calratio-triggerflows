@@ -1,6 +1,6 @@
 #!/bin/bash
 # Results-set replication: first 100,000 events of every signal + background
-# sample, tagged user.<nickname>.crbdt.<VERSION>.results.<label>.<STAMP>.
+# sample, tagged user.<nickname>.crbdt.<VERSION>.<label>.<STAMP>.
 #
 # Usage:
 #   export RDO_BKG_DS="mc23_13p6TeV:mc23_13p6TeV.<...minbias RDO...>"  # required, see submit_common.sh
