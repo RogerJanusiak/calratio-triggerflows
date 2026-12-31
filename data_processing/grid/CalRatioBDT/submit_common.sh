@@ -60,28 +60,34 @@ echo "submit_common.sh: MODE=${MODE} MAX_EVENTS=${MAX_EVENTS} VERSION=${VERSION}
 export ATLAS_LOCAL_ROOT_BASE=/cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
 export ALRB_localConfigDir="${HOME}/localConfig"
 
-# Same chain list as ../HITS/submit.sh — keep these in sync.
-chains=(
-  HLT_j0_L1jJ160
-  HLT_j30_momemfrac006_calratio_L1jJ160
-  HLT_j30_momemfrac008_calratio_L1jJ160
-  HLT_j30_momemfrac024_calratio_L1jJ160
-  HLT_j30_CLEANllp_momemfrac006_calratio_L1jJ160
-  HLT_j30_CLEANllp_momemfrac008_calratio_L1jJ160
-  HLT_j30_CLEANllp_momemfrac024_calratio_L1jJ160
-  HLT_j30_momemfrac006_calratio_notrack_L1jJ160
-  HLT_j30_momemfrac008_calratio_notrack_L1jJ160
-  HLT_j30_momemfrac024_calratio_notrack_L1jJ160
-  HLT_j30_CLEANllp_momemfrac006_calratio_notrack_L1jJ160
-  HLT_j30_CLEANllp_momemfrac008_calratio_notrack_L1jJ160
-  HLT_j30_CLEANllp_momemfrac024_calratio_notrack_L1jJ160
-  HLT_j30_momemfrac008_calratiovar_roiftf_preselj20emf8_L1jJ160
-  HLT_j30_momemfrac008_calratiovar_notrack_roiftf_preselj20emf8_L1jJ160
-  HLT_j30_CLEANllp_momemfrac008_calratiovar_roiftf_preselj20emf8_L1jJ160
-  HLT_j30_momemfrac006_L1jJ160
-  HLT_j30_momemfrac008_L1jJ160
-  HLT_j30_CLEANllp_momemfrac006_L1jJ160
+# Run the same CalRatioBDT selections for each L1 seed.
+chain_stems=(
+  HLT_j0
+  HLT_j30_momemfrac006_calratio
+  HLT_j30_momemfrac008_calratio
+  HLT_j30_momemfrac024_calratio
+  HLT_j30_CLEANllp_momemfrac006_calratio
+  HLT_j30_CLEANllp_momemfrac008_calratio
+  HLT_j30_CLEANllp_momemfrac024_calratio
+  HLT_j30_momemfrac006_calratio_notrack
+  HLT_j30_momemfrac008_calratio_notrack
+  HLT_j30_momemfrac024_calratio_notrack
+  HLT_j30_CLEANllp_momemfrac006_calratio_notrack
+  HLT_j30_CLEANllp_momemfrac008_calratio_notrack
+  HLT_j30_CLEANllp_momemfrac024_calratio_notrack
+  HLT_j30_momemfrac008_calratiovar_roiftf_preselj20emf8
+  HLT_j30_momemfrac008_calratiovar_notrack_roiftf_preselj20emf8
+  HLT_j30_CLEANllp_momemfrac008_calratiovar_roiftf_preselj20emf8
+  HLT_j30_momemfrac006
+  HLT_j30_momemfrac008
+  HLT_j30_CLEANllp_momemfrac006
 )
+chains=()
+for seed in jJ160 eTAU40HT eTAU60HM; do
+  for stem in "${chain_stems[@]}"; do
+    chains+=("${stem}_L1${seed}")
+  done
+done
 triggerChains=""
 for c in "${chains[@]}"; do triggerChains+="'${c}',"; done
 triggerChains="${triggerChains%,}"
